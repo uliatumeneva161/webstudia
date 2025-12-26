@@ -1,0 +1,2753 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studio - Веб-студия нового поколения</title>
+    <!-- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"> -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #050505;
+            --bg-tertiary: #030303;
+            --white: #ffffff;
+            --white-90: rgba(255,255,255,0.9);
+            --white-70: rgba(255,255,255,0.7);
+            --white-60: rgba(255,255,255,0.6);
+            --white-50: rgba(255,255,255,0.5);
+            --white-40: rgba(255,255,255,0.4);
+            --white-30: rgba(255,255,255,0.3);
+            --white-20: rgba(255,255,255,0.2);
+            --white-10: rgba(255,255,255,0.1);
+            --white-05: rgba(255,255,255,0.05);
+            --white-02: rgba(255,255,255,0.02);
+            --violet-400: #a78bfa;
+            --violet-500: #8b5cf6;
+            --violet-600: #7c3aed;
+            --fuchsia-400: #ae69b8;
+            --fuchsia-500: #a04aad;
+            --fuchsia-600: #8a4893;
+            --blue-400: #60a5fa;
+            --blue-600: #4d73c6;
+            --purple-600: #963fe8;
+            --pink-600: #ab3d6f;
+            --cyan-500: #06b6d4;
+            --emerald-600: #147758;
+            --teal-600: #1cc6b7;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 0;
+            transition: all 0.5s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 0.75rem 0;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--white-05);
+        }
+
+        .navbar-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--violet-400), var(--fuchsia-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-links a {
+            color: var(--white-60);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+        }
+
+        .nav-cta {
+            display: none;
+            background: var(--white);
+            color: #000;
+            padding: 0.625rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .nav-cta {
+                display: block;
+            }
+        }
+
+        .nav-cta:hover {
+            background: var(--white-90);
+            transform: scale(1.02);
+        }
+
+        .mobile-menu-btn {
+            display: flex;
+            width: 2.5rem;
+            height: 2.5rem;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--white);
+        }
+
+        @media (min-width: 768px) {
+            .mobile-menu-btn {
+                display: none;
+            }
+        }
+
+        .hamburger {
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .hamburger::before,
+        .hamburger::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 2px;
+            background: var(--white);
+            transition: all 0.3s;
+        }
+
+        .hamburger::before { top: -8px; }
+        .hamburger::after { bottom: -8px; }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 0 1.5rem;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(128px);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .hero-orb-1 {
+            top: 25%;
+            left: -8rem;
+            width: 24rem;
+            height: 24rem;
+            background: rgba(124, 58, 237, 0.3);
+        }
+
+        .hero-orb-2 {
+            bottom: 25%;
+            right: -8rem;
+            width: 31rem;
+            height: 31rem;
+            background: rgba(37, 99, 235, 0.2);
+            animation-delay: -5s;
+            animation-duration: 25s;
+        }
+
+        .hero-orb-3 {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 37rem;
+            height: 37rem;
+            background: rgba(192, 38, 211, 0.1);
+            animation-delay: -10s;
+            animation-duration: 15s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(50px, -30px) scale(1.1); }
+            66% { transform: translate(-30px, 50px) scale(0.95); }
+        }
+
+        .hero-grid {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 100px 100px;
+        }
+
+        .hero-floating-images {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .floating-img {
+            position: absolute;
+            border-radius: 1rem;
+            overflow: hidden;
+            opacity: 0.4;
+            animation: floatImg 6s infinite ease-in-out;
+        }
+
+        .floating-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .floating-img-1 {
+            top: 8rem;
+            left: 2rem;
+            width: 6rem;
+        }
+
+        .floating-img-2 {
+            bottom: 8rem;
+            right: 2rem;
+            width: 7rem;
+            animation-delay: -3s;
+            animation-direction: reverse;
+        }
+
+        @media (min-width: 768px) {
+            .floating-img-1 { left: 8rem; width: 10rem; }
+            .floating-img-2 { right: 8rem; width: 12rem; }
+        }
+
+        @keyframes floatImg {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            max-width: 72rem;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--white-05);
+            border: 1px solid var(--white-10);
+            border-radius: 9999px;
+            backdrop-filter: blur(8px);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .hero-badge svg {
+            width: 1rem;
+            height: 1rem;
+            color: var(--violet-400);
+        }
+
+        .hero-badge span {
+            font-size: 0.875rem;
+            color: var(--white-70);
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            line-height: 0.95;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-title-gradient {
+            display: block;
+            margin-top: 0.5rem;
+            background: linear-gradient(135deg, var(--violet-400), var(--fuchsia-400), var(--blue-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .glitch {
+            position: relative;
+        }
+
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, var(--violet-400), var(--fuchsia-400), var(--blue-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glitch::before {
+            animation: glitch-1 3s infinite linear;
+            clip-path: inset(10% 0 60% 0);
+            color: #0ff;
+        }
+
+        .glitch::after {
+            animation: glitch-2 3s infinite linear;
+            clip-path: inset(50% 0 20% 0);
+            color: #f0f;
+        }
+
+        @keyframes glitch-1 {
+            0%, 100% { transform: translateX(0); opacity: 0; }
+            20% { transform: translateX(-2px); opacity: 1; }
+            21% { transform: translateX(2px); }
+            22% { transform: translateX(0); opacity: 0; }
+        }
+
+        @keyframes glitch-2 {
+            0%, 100% { transform: translateX(0); opacity: 0; }
+            20% { transform: translateX(2px); opacity: 1; }
+            21% { transform: translateX(-2px); }
+            22% { transform: translateX(0); opacity: 0; }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--white-50);
+            max-width: 42rem;
+            margin: 0 auto 3rem;
+            line-height: 1.7;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+                justify-content: center;
+            }
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 9999px;
+            font-size: 1rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--white);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            background: var(--white-90);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary svg {
+            transition: transform 0.3s;
+        }
+
+        .btn-primary:hover svg {
+            transform: translateX(4px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white-70);
+        }
+
+        .btn-secondary:hover {
+            color: var(--white);
+            background: var(--white-05);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 32rem;
+            margin: 6rem auto 0;
+            animation: fadeIn 1s ease 1s both;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .hero-stat-value {
+            font-size: clamp(1.5rem, 4vw, 2.25rem);
+            font-weight: 700;
+        }
+
+        .hero-stat-label {
+            font-size: 0.875rem;
+            color: var(--white-40);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: fadeIn 1s ease 1.5s both;
+        }
+
+        .scroll-mouse {
+            width: 1.5rem;
+            height: 2.5rem;
+            border: 2px solid var(--white-20);
+            border-radius: 9999px;
+            display: flex;
+            justify-content: center;
+            padding-top: 0.5rem;
+        }
+
+        .scroll-dot {
+            width: 4px;
+            height: 8px;
+            background: var(--white-50);
+            border-radius: 9999px;
+            animation: scrollBounce 2s infinite;
+        }
+
+        @keyframes scrollBounce {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(8px); opacity: 0.5; }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ===== MARQUEE SECTION ===== */
+        .marquee-section {
+            padding: 4rem 0;
+            background: var(--bg-primary);
+            border-top: 1px solid var(--white-05);
+            border-bottom: 1px solid var(--white-05);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .marquee-gradient-left,
+        .marquee-gradient-right {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 8rem;
+            z-index: 10;
+        }
+
+        .marquee-gradient-left {
+            left: 0;
+            background: linear-gradient(to right, var(--bg-primary), transparent);
+        }
+
+        .marquee-gradient-right {
+            right: 0;
+            background: linear-gradient(to left, var(--bg-primary), transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            animation: marquee 30s linear infinite;
+        }
+
+        .marquee-content {
+            display: flex;
+            gap: 4rem;
+            flex-shrink: 0;
+            padding-right: 4rem;
+        }
+
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: clamp(1.5rem, 4vw, 3rem);
+            font-weight: 700;
+            color: var(--white-10);
+            white-space: nowrap;
+            transition: color 0.5s;
+            cursor: default;
+        }
+
+        .marquee-item:hover {
+            color: var(--white-30);
+        }
+
+        .marquee-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: rgba(139, 92, 246, 0.5);
+        }
+
+        @keyframes marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services {
+            padding: 8rem 1.5rem;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .services-glow {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50rem;
+            height: 25rem;
+            background: rgba(124, 58, 237, 0.05);
+            border-radius: 50%;
+            filter: blur(120px);
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--violet-400);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.75rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title-gradient {
+            display: block;
+            background: linear-gradient(135deg, var(--violet-400), var(--fuchsia-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-description {
+            color: var(--white-50);
+            max-width: 36rem;
+            margin: 0 auto;
+            font-size: 1.125rem;
+        }
+
+        .services-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .service-card {
+            position: relative;
+            padding: 2rem;
+            background: var(--white-02);
+            border: 1px solid var(--white-05);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(8px);
+            overflow: hidden;
+            transition: all 0.5s;
+        }
+
+        .service-card:hover {
+            background: var(--white-05);
+            border-color: var(--white-10);
+            transform: translateY(-4px);
+        }
+
+        .service-card-glow {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.5s;
+            filter: blur(60px);
+            z-index: -1;
+        }
+
+        .service-card:hover .service-card-glow {
+            opacity: 0.05;
+        }
+
+        .service-icon {
+            display: inline-flex;
+            padding: 0.75rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--white);
+        }
+
+        .service-icon-violet { background: linear-gradient(135deg, var(--violet-500), var(--purple-600)); }
+        .service-icon-fuchsia { background: linear-gradient(135deg, var(--fuchsia-500), var(--pink-600)); }
+        .service-icon-blue { background: linear-gradient(135deg, var(--blue-400), var(--cyan-500)); }
+        .service-icon-orange { background: linear-gradient(135deg, #f97316, #f59e0b); }
+        .service-icon-emerald { background: linear-gradient(135deg, #10b981, var(--teal-600)); }
+        .service-icon-rose { background: linear-gradient(135deg, #f43f5e, #ef4444); }
+
+        .service-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s;
+        }
+
+        .service-card:hover .service-title {
+            color: var(--white-90);
+        }
+
+        .service-description {
+            color: var(--white-40);
+            line-height: 1.6;
+            transition: color 0.3s;
+        }
+
+        .service-card:hover .service-description {
+            color: var(--white-50);
+        }
+
+        .service-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--white-30);
+            transition: color 0.3s;
+        }
+
+        .service-card:hover .service-link {
+            color: var(--white-60);
+        }
+
+        .service-link svg {
+            width: 1rem;
+            height: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover .service-link svg {
+            transform: translateX(4px);
+        }
+
+        /* ===== PARALLAX SHOWCASE ===== */
+        .parallax-showcase {
+            padding: 8rem 1.5rem;
+            background: var(--bg-tertiary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .parallax-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.05), transparent, rgba(192, 38, 211, 0.05));
+        }
+
+        .parallax-title {
+            text-align: center;
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            font-weight: 700;
+            margin-bottom: 5rem;
+        }
+
+        .parallax-title-gradient {
+            display: block;
+            background: linear-gradient(135deg, var(--violet-400), var(--fuchsia-400), #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .parallax-images {
+            position: relative;
+            height: 600px;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .parallax-images {
+                height: 700px;
+            }
+        }
+
+        .parallax-img {
+            position: absolute;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transition: opacity 0.3s;
+        }
+
+        .parallax-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .parallax-img-center {
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            z-index: 20;
+            border: 1px solid var(--white-10);
+            box-shadow: 0 25px 50px -12px rgba(139, 92, 246, 0.2);
+        }
+
+        @media (min-width: 768px) {
+            .parallax-img-center {
+                width: 400px;
+            }
+        }
+
+        .parallax-img-left {
+            left: 1rem;
+            top: 5rem;
+            width: 200px;
+            opacity: 0.8;
+            border: 1px solid var(--white-05);
+        }
+
+        @media (min-width: 768px) {
+            .parallax-img-left {
+                left: 5rem;
+                width: 280px;
+            }
+        }
+
+        .parallax-img-right {
+            right: 1rem;
+            bottom: 5rem;
+            width: 200px;
+            opacity: 0.8;
+            border: 1px solid var(--white-05);
+        }
+
+        @media (min-width: 768px) {
+            .parallax-img-right {
+                right: 5rem;
+                width: 280px;
+            }
+        }
+
+        .parallax-img-left:hover,
+        .parallax-img-right:hover {
+            opacity: 1;
+        }
+
+        .parallax-float {
+            position: absolute;
+            border-radius: 1rem;
+            filter: blur(8px);
+            opacity: 0.6;
+            animation: parallaxFloat 5s infinite ease-in-out;
+        }
+
+        .parallax-float-1 {
+            left: 2.5rem;
+            bottom: 10rem;
+            width: 4rem;
+            height: 4rem;
+            background: linear-gradient(135deg, var(--violet-500), var(--purple-600));
+        }
+
+        .parallax-float-2 {
+            right: 5rem;
+            top: 8rem;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--fuchsia-500), var(--pink-600));
+            animation-delay: -2s;
+        }
+
+        @keyframes parallaxFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* ===== PORTFOLIO SECTION ===== */
+        .portfolio {
+            padding: 8rem 1.5rem;
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .portfolio-glow-left {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 25rem;
+            height: 25rem;
+            background: rgba(124, 58, 237, 0.05);
+            border-radius: 50%;
+            filter: blur(150px);
+        }
+
+        .portfolio-glow-right {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 31rem;
+            height: 31rem;
+            background: rgba(37, 99, 235, 0.05);
+            border-radius: 50%;
+            filter: blur(150px);
+        }
+
+        .portfolio-header {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 4rem;
+        }
+
+        @media (min-width: 768px) {
+            .portfolio-header {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+        }
+
+        .portfolio-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            color: var(--white-60);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .portfolio-link {
+                margin-top: 0;
+            }
+        }
+
+        .portfolio-link:hover {
+            color: var(--white);
+        }
+
+        .portfolio-link svg {
+            width: 1rem;
+            height: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .portfolio-link:hover svg {
+            transform: translate(2px, -2px);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .portfolio-card {
+            position: relative;
+            aspect-ratio: 4/3;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .portfolio-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .portfolio-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), rgba(0,0,0,0.4), transparent);
+        }
+
+        .portfolio-color-overlay {
+            position: absolute;
+            inset: 0;
+            mix-blend-mode: multiply;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .portfolio-card:hover .portfolio-color-overlay {
+            opacity: 0.6;
+        }
+
+        .portfolio-color-violet { background: linear-gradient(135deg, var(--violet-600), var(--purple-600)); }
+        .portfolio-color-fuchsia { background: linear-gradient(135deg, var(--fuchsia-600), var(--pink-600)); }
+        .portfolio-color-blue { background: linear-gradient(135deg, var(--blue-600), var(--cyan-500)); }
+        .portfolio-color-emerald { background: linear-gradient(135deg, var(--emerald-600), var(--teal-600)); }
+
+        .portfolio-content {
+            position: absolute;
+            inset: 0;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .portfolio-category {
+            font-size: 0.875rem;
+            color: var(--white-60);
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-title {
+            font-size: clamp(1.25rem, 3vw, 1.875rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .portfolio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .portfolio-tag {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--white-70);
+            background: var(--white-10);
+            border-radius: 9999px;
+            backdrop-filter: blur(8px);
+        }
+
+        .portfolio-view-btn {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 3rem;
+            height: 3rem;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s;
+        }
+
+        .portfolio-card:hover .portfolio-view-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .portfolio-view-btn svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: #000;
+        }
+
+        /* ===== STATS SECTION ===== */
+        .stats {
+            padding: 8rem 1.5rem;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-pattern {
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 1px 1px, var(--white) 1px, transparent 0);
+            background-size: 40px 40px;
+            opacity: 0.02;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        .stat-card {
+            position: relative;
+            padding: 2rem;
+            background: var(--white-02);
+            border: 1px solid var(--white-05);
+            border-radius: 1.5rem;
+            text-align: center;
+            transition: all 0.5s;
+        }
+
+        .stat-card:hover {
+            background: var(--white-05);
+            border-color: var(--white-10);
+        }
+
+        .stat-card-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 1.5rem;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(217, 70, 239, 0.2));
+            opacity: 0;
+            filter: blur(40px);
+            transition: opacity 0.5s;
+            z-index: -1;
+        }
+
+        .stat-card:hover .stat-card-glow {
+            opacity: 1;
+        }
+
+        .stat-value {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--white), var(--white-60));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .stat-label {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-description {
+            font-size: 0.875rem;
+            color: var(--white-40);
+        }
+
+        .stat-accent {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--violet-500), var(--fuchsia-500));
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .stat-card:hover .stat-accent {
+            opacity: 1;
+        }
+
+        /* ===== PROCESS SECTION ===== */
+        .process {
+            padding: 8rem 1.5rem;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .process-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 62rem;
+            height: 37rem;
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.05), rgba(192, 38, 211, 0.05), rgba(37, 99, 235, 0.05));
+            border-radius: 50%;
+            filter: blur(100px);
+        }
+
+        .process-grid {
+            display: grid;
+            gap: 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .process-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 1rem;
+            }
+        }
+
+        .process-line {
+            display: none;
+            position: absolute;
+            top: 6rem;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--white-10), transparent);
+        }
+
+        @media (min-width: 1024px) {
+            .process-line {
+                display: block;
+            }
+        }
+
+        .process-item {
+            position: relative;
+        }
+
+        .process-icon-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 1024px) {
+            .process-icon-container {
+                flex-direction: column;
+                align-items: center;
+                margin-bottom: 2rem;
+            }
+        }
+
+        .process-icon {
+            position: relative;
+            width: 4rem;
+            height: 4rem;
+            background: var(--white-02);
+            border: 1px solid var(--white-10);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s;
+        }
+
+        @media (min-width: 1024px) {
+            .process-icon {
+                width: 5rem;
+                height: 5rem;
+            }
+        }
+
+        .process-item:hover .process-icon {
+            background: var(--white-05);
+            border-color: var(--white-20);
+        }
+
+        .process-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--violet-400);
+        }
+
+        @media (min-width: 1024px) {
+            .process-icon svg {
+                width: 2rem;
+                height: 2rem;
+            }
+        }
+
+        .process-number {
+            position: absolute;
+            top: -0.5rem;
+            right: -0.5rem;
+            width: 1.75rem;
+            height: 1.75rem;
+            background: linear-gradient(135deg, var(--violet-500), var(--fuchsia-500));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .process-content {
+            text-align: left;
+        }
+
+        @media (min-width: 1024px) {
+            .process-content {
+                text-align: center;
+            }
+        }
+
+        .process-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .process-item:hover .process-title {
+            color: var(--violet-400);
+        }
+
+        .process-description {
+            font-size: 0.875rem;
+            color: var(--white-40);
+            line-height: 1.6;
+        }
+
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials {
+            padding: 8rem 1.5rem;
+            background: var(--bg-secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-glow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50rem;
+            height: 50rem;
+            background: rgba(124, 58, 237, 0.05);
+            border-radius: 50%;
+            filter: blur(150px);
+        }
+
+        .testimonials-container {
+            max-width: 64rem;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .testimonial-card {
+            position: relative;
+            padding: 2rem;
+            background: var(--white-02);
+            border: 1px solid var(--white-05);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(8px);
+        }
+
+        @media (min-width: 768px) {
+            .testimonial-card {
+                padding: 3rem;
+            }
+        }
+
+        .testimonial-quote-icon {
+            width: 3rem;
+            height: 3rem;
+            color: rgba(139, 92, 246, 0.3);
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-text {
+            font-size: clamp(1.125rem, 2.5vw, 1.875rem);
+            color: var(--white-90);
+            line-height: 1.6;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(139, 92, 246, 0.3);
+        }
+
+        .testimonial-author-name {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .testimonial-author-role {
+            color: var(--white-50);
+        }
+
+        .testimonials-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+
+        .testimonial-nav-btn {
+            width: 3rem;
+            height: 3rem;
+            border: 1px solid var(--white-10);
+            border-radius: 50%;
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white-50);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .testimonial-nav-btn:hover {
+            color: var(--white);
+            border-color: var(--white-30);
+        }
+
+        .testimonial-nav-btn svg {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .testimonial-dots {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0 1rem;
+        }
+
+        .testimonial-dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            border-radius: 9999px;
+            background: var(--white-20);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .testimonial-dot:hover {
+            background: var(--white-40);
+        }
+
+        .testimonial-dot.active {
+            width: 2rem;
+            background: linear-gradient(135deg, var(--violet-500), var(--fuchsia-500));
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact {
+            padding: 8rem 1.5rem;
+            background: var(--bg-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-glow-left {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 37rem;
+            height: 37rem;
+            background: rgba(124, 58, 237, 0.1);
+            border-radius: 50%;
+            filter: blur(150px);
+        }
+
+        .contact-glow-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 25rem;
+            height: 25rem;
+            background: rgba(192, 38, 211, 0.1);
+            border-radius: 50%;
+            filter: blur(150px);
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: 4rem;
+        }
+
+        @media (min-width: 1024px) {
+            .contact-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 6rem;
+            }
+        }
+
+        .contact-info h2 {
+            font-size: clamp(2rem, 5vw, 3.75rem);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-info p {
+            font-size: 1.125rem;
+            color: var(--white-50);
+            max-width: 28rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+
+        .contact-item-icon {
+            width: 3rem;
+            height: 3rem;
+            background: var(--white-02);
+            border: 1px solid var(--white-10);
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover .contact-item-icon {
+            background: var(--white-05);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .contact-item-icon svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--violet-400);
+        }
+
+        .contact-item-label {
+            font-size: 0.875rem;
+            color: var(--white-40);
+            margin-bottom: 0.125rem;
+        }
+
+        .contact-item-value {
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .contact-item:hover .contact-item-value {
+            color: var(--violet-400);
+        }
+
+        .contact-form-container {
+            position: relative;
+            padding: 2rem;
+            background: var(--white-02);
+            border: 1px solid var(--white-05);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(8px);
+        }
+
+        @media (min-width: 768px) {
+            .contact-form-container {
+                padding: 2.5rem;
+            }
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-label {
+            font-size: 0.875rem;
+            color: var(--white-60);
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--white-02);
+            border: 1px solid var(--white-10);
+            border-radius: 0.75rem;
+            color: var(--white);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: rgba(139, 92, 246, 0.5);
+            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+        }
+
+        .form-input::placeholder,
+        .form-textarea::placeholder {
+            color: var(--white-30);
+        }
+
+        .form-textarea {
+            resize: none;
+            min-height: 8rem;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--violet-600), var(--fuchsia-600));
+            color: var(--white);
+            border: none;
+            border-radius: 0.75rem;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .form-submit:hover {
+            background: linear-gradient(135deg, var(--violet-500), var(--fuchsia-500));
+            transform: translateY(-2px);
+        }
+
+        .form-submit svg {
+            width: 1rem;
+            height: 1rem;
+            transition: transform 0.3s;
+        }
+
+        .form-submit:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            padding: 5rem 1.5rem 2rem;
+            background: var(--bg-tertiary);
+            position: relative;
+        }
+
+        .footer-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--white-10), transparent);
+        }
+
+        .footer-grid {
+            display: grid;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 2fr 1fr 1fr;
+            }
+        }
+
+        .footer-brand p {
+            color: var(--white-40);
+            max-width: 28rem;
+            margin: 1rem 0 1.5rem;
+            line-height: 1.7;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .footer-social-link {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: var(--white-02);
+            border: 1px solid var(--white-10);
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white-50);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-social-link:hover {
+            color: var(--white);
+            background: var(--white-05);
+            border-color: rgba(139, 92, 246, 0.3);
+        }
+
+        .footer-social-link svg {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .footer-links h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: var(--white-40);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .footer-links a svg {
+            width: 0.75rem;
+            height: 0.75rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover svg {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid var(--white-05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .footer-bottom p {
+            font-size: 0.875rem;
+            color: var(--white-30);
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-bottom-links a {
+            font-size: 0.875rem;
+            color: var(--white-30);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--white-60);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== UTILITIES ===== */
+        .text-gradient {
+            background: linear-gradient(135deg, var(--violet-400), var(--fuchsia-400));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href__="#" class="logo">Studio</a>
+            <ul class="nav-links">
+                <li><a href__="#services">Услуги</a></li>
+                <li><a href__="#portfolio">Портфолио</a></li>
+                <li><a href__="#process">Процесс</a></li>
+                <li><a href__="#testimonials">Отзывы</a></li>
+                <li><a href__="#contact">Контакты</a></li>
+            </ul>
+            <button class="nav-cta">Начать проект</button>
+            <button class="mobile-menu-btn">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+        </div>
+        <div class="hero-grid"></div>
+        
+        <div class="hero-floating-images">
+            <div class="floating-img floating-img-1">
+                <img src="https://i.pinimg.com/736x/4a/06/03/4a0603a2e2be0a5f8ca95a180a38a828.jpg" alt="">
+            </div>
+            <div class="floating-img floating-img-2">
+                <img src="https://i.pinimg.com/736x/bb/4d/c7/bb4dc7ddfaa7b1968e6b628e54db9d33.jpg" alt="">
+            </div>
+        </div>
+
+        <div class="hero-content">
+
+            <h1 class="hero-title">
+                Веб-студия
+                <span class="hero-title-gradient glitch" data-text="нового поколения">нового поколения</span>
+            </h1>
+
+            <p class="hero-subtitle">
+                Превращаем смелые идеи в цифровые продукты, которые покоряют рынок и вдохновляют пользователей
+            </p>
+
+            <div class="hero-buttons">
+                <a href__="#contact" class="btn btn-primary">
+                    Обсудить проект
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </a>
+                <a href__="#portfolio" class="btn btn-secondary">Смотреть портфолио</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="hero-stat">
+                    <div class="hero-stat-value">150+</div>
+                    <div class="hero-stat-label">Проектов</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">8 лет</div>
+                    <div class="hero-stat-label">Опыта</div>
+                </div>
+                <div class="hero-stat">
+                    <div class="hero-stat-value">50+</div>
+                    <div class="hero-stat-label">Клиентов</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-mouse">
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Marquee Section -->
+    <section class="marquee-section">
+        <div class="marquee-gradient-left"></div>
+        <div class="marquee-gradient-right"></div>
+        <div class="marquee-track">
+            <div class="marquee-content">
+                <div class="marquee-item"><span class="marquee-dot"></span>GOOGLE</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>APPLE</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>MICROSOFT</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>AMAZON</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>META</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>NETFLIX</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>SPOTIFY</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>AIRBNB</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>UBER</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>SLACK</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>FIGMA</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>NOTION</div>
+            </div>
+            <div class="marquee-content">
+                <div class="marquee-item"><span class="marquee-dot"></span>GOOGLE</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>APPLE</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>MICROSOFT</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>AMAZON</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>META</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>NETFLIX</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>SPOTIFY</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>AIRBNB</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>UBER</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>SLACK</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>FIGMA</div>
+                <div class="marquee-item"><span class="marquee-dot"></span>NOTION</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="services-glow"></div>
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-label">Наши услуги</span>
+                <h2 class="section-title">
+                    Всё для вашего
+                    <span class="section-title-gradient">цифрового успеха</span>
+                </h2>
+                <p class="section-description">
+                    Полный спектр услуг для создания и развития вашего присутствия в digital-пространстве
+                </p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-card-glow" style="background: linear-gradient(135deg, #8b5cf6, #9333ea);"></div>
+                    <div class="service-icon service-icon-violet">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 18l2-2v-3m4 0V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12"/>
+                            <path d="m9 10 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Веб-разработка</h3>
+                    <p class="service-description">Создаём быстрые и надёжные веб-приложения с использованием современных технологий</p>
+                    <div class="service-link">
+                        <span>Подробнее</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-card-glow" style="background: linear-gradient(135deg, #d946ef, #db2777);"></div>
+                    <div class="service-icon service-icon-fuchsia">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">UI/UX Дизайн</h3>
+                    <p class="service-description">Проектируем интуитивные интерфейсы, которые влюбляют пользователей с первого клика</p>
+                    <div class="service-link">
+                        <span>Подробнее</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-card-glow" style="background: linear-gradient(135deg, #3b82f6, #06b6d4);"></div>
+                    <div class="service-icon service-icon-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Брендинг</h3>
+                    <p class="service-description">Разрабатываем уникальную визуальную идентичность для вашего бизнеса</p>
+                    <div class="service-link">
+                        <span>Подробнее</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-card-glow" style="background: linear-gradient(135deg, #f97316, #f59e0b);"></div>
+                    <div class="service-icon service-icon-orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                            <path d="M12 18h.01"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Мобильные приложения</h3>
+                    <p class="service-description">Создаём нативные и кроссплатформенные приложения для iOS и Android</p>
+                    <div class="service-link">
+                        <span>Подробнее</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-card-glow" style="background: linear-gradient(135deg, #10b981, #0d9488);"></div>
+                    <div class="service-icon service-icon-emerald">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">E-commerce</h3>
+                    <p class="service-description">Разрабатываем онлайн-магазины с высокой конверсией и удобной CMS</p>
+                    <div class="service-link">
+                        <span>Подробнее</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="service-card fade-in">
+                    <div class="service-card-glow" style="background: linear-gradient(135deg, #f43f5e, #ef4444);"></div>
+                    <div class="service-icon service-icon-rose">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                        </svg>
+                    </div>
+                    <h3 class="service-title">Оптимизация</h3>
+                    <p class="service-description">Ускоряем и оптимизируем существующие проекты для лучшей производительности</p>
+                    <div class="service-link">
+                        <span>Подробнее</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Showcase -->
+    <section class="parallax-showcase">
+        <div class="parallax-gradient"></div>
+        <div class="section-container">
+            <h2 class="parallax-title fade-in">
+                Создаём
+                <span class="parallax-title-gradient">впечатляющие</span>
+                интерфейсы
+            </h2>
+
+            <div class="parallax-images">
+                <div class="parallax-img parallax-img-center" id="parallax-center">
+                    <img src="https://i.pinimg.com/1200x/56/8c/42/568c42fdfd6457f28434545bdb242d79.jpg" alt="Showcase">
+                </div>
+                <div class="parallax-img parallax-img-left" id="parallax-left">
+                    <img src="https://i.pinimg.com/736x/4a/06/03/4a0603a2e2be0a5f8ca95a180a38a828.jpg" alt="Showcase">
+                </div>
+                <div class="parallax-img parallax-img-right" id="parallax-right">
+                    <img src="https://i.pinimg.com/736x/bb/4d/c7/bb4dc7ddfaa7b1968e6b628e54db9d33.jpg" alt="Showcase">
+                </div>
+                <div class="parallax-float parallax-float-1"></div>
+                <div class="parallax-float parallax-float-2"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+        <div class="portfolio-glow-left"></div>
+        <div class="portfolio-glow-right"></div>
+        <div class="section-container">
+            <div class="portfolio-header">
+                <div class="fade-in">
+                    <span class="section-label">Портфолио</span>
+                    <h2 class="section-title">
+                        Избранные
+                        <span class="section-title-gradient">проекты</span>
+                    </h2>
+                </div>
+                <a href__="#" class="portfolio-link fade-in">
+                    <span>Все проекты</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17L17 7M7 7h10v10"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="portfolio-grid">
+                <div class="portfolio-card fade-in">
+                    <img src="https://i.pinimg.com/736x/4a/06/03/4a0603a2e2be0a5f8ca95a180a38a828.jpg" alt="Fintech Dashboard">
+                    <div class="portfolio-overlay"></div>
+                    <div class="portfolio-color-overlay portfolio-color-violet"></div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Веб-приложение</span>
+                        <h3 class="portfolio-title">Fintech Dashboard</h3>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">React</span>
+                            <span class="portfolio-tag">TypeScript</span>
+                            <span class="portfolio-tag">D3.js</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-view-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="portfolio-card fade-in">
+                    <img src="https://i.pinimg.com/736x/60/0f/60/600f602108c112bf2d8b7e6aaae3c8fa.jpg" alt="E-commerce Platform">
+                    <div class="portfolio-overlay"></div>
+                    <div class="portfolio-color-overlay portfolio-color-fuchsia"></div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Интернет-магазин</span>
+                        <h3 class="portfolio-title">E-commerce Platform</h3>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Next.js</span>
+                            <span class="portfolio-tag">Stripe</span>
+                            <span class="portfolio-tag">PostgreSQL</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-view-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="portfolio-card fade-in">
+                    <img src="https://i.pinimg.com/1200x/56/8c/42/568c42fdfd6457f28434545bdb242d79.jpg" alt="Healthcare App">
+                    <div class="portfolio-overlay"></div>
+                    <div class="portfolio-color-overlay portfolio-color-blue"></div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">Мобильное приложение</span>
+                        <h3 class="portfolio-title">Healthcare App</h3>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">React Native</span>
+                            <span class="portfolio-tag">Node.js</span>
+                            <span class="portfolio-tag">MongoDB</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-view-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="portfolio-card fade-in">
+                    <img src="https://i.pinimg.com/736x/df/ff/b9/dfffb914e1d0b8c84275bc281c4bae6d.jpg" alt="AI Analytics Platform">
+                    <div class="portfolio-overlay"></div>
+                    <div class="portfolio-color-overlay portfolio-color-emerald"></div>
+                    <div class="portfolio-content">
+                        <span class="portfolio-category">SaaS продукт</span>
+                        <h3 class="portfolio-title">AI Analytics Platform</h3>
+                        <div class="portfolio-tags">
+                            <span class="portfolio-tag">Python</span>
+                            <span class="portfolio-tag">TensorFlow</span>
+                            <span class="portfolio-tag">React</span>
+                        </div>
+                    </div>
+                    <div class="portfolio-view-btn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-pattern"></div>
+        <div class="section-container">
+            <div class="stats-grid">
+                <div class="stat-card fade-in">
+                    <div class="stat-card-glow"></div>
+                    <div class="stat-value" data-target="150">0+</div>
+                    <h3 class="stat-label">Проектов завершено</h3>
+                    <p class="stat-description">С 2016 года</p>
+                    <div class="stat-accent"></div>
+                </div>
+
+                <div class="stat-card fade-in">
+                    <div class="stat-card-glow"></div>
+                    <div class="stat-value" data-target="98">0%</div>
+                    <h3 class="stat-label">Довольных клиентов</h3>
+                    <p class="stat-description">По отзывам</p>
+                    <div class="stat-accent"></div>
+                </div>
+
+                <div class="stat-card fade-in">
+                    <div class="stat-card-glow"></div>
+                    <div class="stat-value" data-target="15">0+</div>
+                    <h3 class="stat-label">Наград получено</h3>
+                    <p class="stat-description">Awwwards, CSS Design</p>
+                    <div class="stat-accent"></div>
+                </div>
+
+                <div class="stat-card fade-in">
+                    <div class="stat-card-glow"></div>
+                    <div class="stat-value">24/7</div>
+                    <h3 class="stat-label">Поддержка</h3>
+                    <p class="stat-description">Всегда на связи</p>
+                    <div class="stat-accent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process" id="process">
+        <div class="process-glow"></div>
+        <div class="section-container">
+            <div class="section-header fade-in">
+                <span class="section-label">Как мы работаем</span>
+                <h2 class="section-title">
+                    Путь к
+                    <span class="section-title-gradient">идеальному</span>
+                    продукту
+                </h2>
+            </div>
+
+            <div class="process-grid" style="position: relative;">
+                <div class="process-line"></div>
+
+                <div class="process-item fade-in">
+                    <div class="process-icon-container">
+                        <div class="process-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                            </svg>
+                            <span class="process-number">01</span>
+                        </div>
+                    </div>
+                    <div class="process-content">
+                        <h3 class="process-title">Знакомство</h3>
+                        <p class="process-description">Обсуждаем ваши цели, изучаем бизнес и определяем требования к проекту</p>
+                    </div>
+                </div>
+
+                <div class="process-item fade-in">
+                    <div class="process-icon-container">
+                        <div class="process-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+                            </svg>
+                            <span class="process-number">02</span>
+                        </div>
+                    </div>
+                    <div class="process-content">
+                        <h3 class="process-title">Стратегия</h3>
+                        <p class="process-description">Разрабатываем концепцию, структуру и пользовательские сценарии</p>
+                    </div>
+                </div>
+
+                <div class="process-item fade-in">
+                    <div class="process-icon-container">
+                        <div class="process-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                                <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                                <path d="M2 2l7.586 7.586"/>
+                                <circle cx="11" cy="11" r="2"/>
+                            </svg>
+                            <span class="process-number">03</span>
+                        </div>
+                    </div>
+                    <div class="process-content">
+                        <h3 class="process-title">Дизайн</h3>
+                        <p class="process-description">Создаём уникальный визуальный стиль и прототипы интерфейса</p>
+                    </div>
+                </div>
+
+                <div class="process-item fade-in">
+                    <div class="process-icon-container">
+                        <div class="process-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="16 18 22 12 16 6"/>
+                                <polyline points="8 6 2 12 8 18"/>
+                            </svg>
+                            <span class="process-number">04</span>
+                        </div>
+                    </div>
+                    <div class="process-content">
+                        <h3 class="process-title">Разработка</h3>
+                        <p class="process-description">Воплощаем дизайн в код с использованием современных технологий</p>
+                    </div>
+                </div>
+
+                <div class="process-item fade-in">
+                    <div class="process-icon-container">
+                        <div class="process-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                                <polyline points="22 4 12 14.01 9 11.01"/>
+                            </svg>
+                            <span class="process-number">05</span>
+                        </div>
+                    </div>
+                    <div class="process-content">
+                        <h3 class="process-title">Запуск</h3>
+                        <p class="process-description">Тестируем, оптимизируем и запускаем проект в продакшн</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="testimonials-glow"></div>
+        <div class="testimonials-container">
+            <div class="section-header fade-in">
+                <span class="section-label">Отзывы</span>
+                <h2 class="section-title">
+                    Что говорят
+                    <span class="section-title-gradient">наши клиенты</span>
+                </h2>
+            </div>
+
+            <div class="testimonial-card fade-in" id="testimonial-card">
+                <svg class="testimonial-quote-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+                </svg>
+                <p class="testimonial-text" id="testimonial-text">
+                    "Команда превзошла все наши ожидания. Новый сайт увеличил конверсию на 340% за первые три месяца. Профессионализм и внимание к деталям на высшем уровне."
+                </p>
+                <div class="testimonial-author">
+                    <img src="https://i.pinimg.com/736x/60/0f/60/600f602108c112bf2d8b7e6aaae3c8fa.jpg" alt="Avatar" class="testimonial-avatar" id="testimonial-avatar">
+                    <div>
+                        <div class="testimonial-author-name" id="testimonial-name">Анна Волкова</div>
+                        <div class="testimonial-author-role" id="testimonial-role">CEO, TechStart</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonials-nav">
+                <button class="testimonial-nav-btn" id="testimonial-prev">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6"/>
+                    </svg>
+                </button>
+                <div class="testimonial-dots">
+                    <button class="testimonial-dot active" data-index="0"></button>
+                    <button class="testimonial-dot" data-index="1"></button>
+                    <button class="testimonial-dot" data-index="2"></button>
+                </div>
+                <button class="testimonial-nav-btn" id="testimonial-next">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18l6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-glow-left"></div>
+        <div class="contact-glow-right"></div>
+        <div class="section-container">
+            <div class="contact-grid">
+                <div class="contact-info fade-in">
+                    <span class="section-label">Контакты</span>
+                    <h2>
+                        Давайте создадим
+                        <span class="text-gradient">что-то великое</span>
+                    </h2>
+                    <p>Готовы обсудить ваш проект? Оставьте заявку и мы свяжемся с вами в течение 24 часов.</p>
+
+                    <div class="contact-items">
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                    <polyline points="22,6 12,13 2,6"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-item-label">Email</div>
+                                <div class="contact-item-value">hello@studio.com</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-item-label">Телефон</div>
+                                <div class="contact-item-value">+7 (999) 123-45-67</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-item-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                    <circle cx="12" cy="10" r="3"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-item-label">Адрес</div>
+                                <div class="contact-item-value">Москва, Россия</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container fade-in">
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label class="form-label">Ваше имя</label>
+                            <input type="text" class="form-input" placeholder="Иван Иванов" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" placeholder="email@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Сообщение</label>
+                            <textarea class="form-textarea" placeholder="Расскажите о вашем проекте..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="form-submit">
+                            Отправить заявку
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-border"></div>
+        <div class="section-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href__="#" class="logo">Studio</a>
+                    <p>Создаём цифровые продукты, которые помогают бизнесу расти и развиваться в современном мире.</p>
+                    <div class="footer-social">
+                        <a href__="#" class="footer-social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href__="#" class="footer-social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                        </a>
+                        <a href__="#" class="footer-social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                        <a href__="#" class="footer-social-link">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Услуги</h4>
+                    <ul>
+                        <li><a href__="#">Веб-разработка <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
+                        <li><a href__="#">UI/UX Дизайн <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
+                        <li><a href__="#">Брендинг <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
+                        <li><a href__="#">E-commerce <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Компания</h4>
+                    <ul>
+                        <li><a href__="#">О нас <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
+                        <li><a href__="#">Портфолио <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
+                        <li><a href__="#">Карьера <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
+                        <li><a href__="#">Блог <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2024 Studio. Все права защищены.</p>
+                <div class="footer-bottom-links">
+                    <a href__="#">Политика конфиденциальности</a>
+                    <a href__="#">Условия использования</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const fadeElements = document.querySelectorAll('.fade-in');
+        const observerOptions = {
+            root: null,
+            rootMargin: '-50px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        fadeElements.forEach(el => observer.observe(el));
+
+        // Counter animation for stats
+        const statValues = document.querySelectorAll('.stat-value[data-target]');
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.target);
+                    const suffix = entry.target.textContent.replace(/[0-9]/g, '');
+                    let current = 0;
+                    const increment = target / 60;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            entry.target.textContent = target + suffix;
+                            clearInterval(timer);
+                        } else {
+                            entry.target.textContent = Math.floor(current) + suffix;
+                        }
+                    }, 30);
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statValues.forEach(stat => statsObserver.observe(stat));
+
+        // Testimonials slider
+        const testimonials = [
+            {
+                text: 'Команда превзошла все наши ожидания. Новый сайт увеличил конверсию на 340% за первые три месяца. Профессионализм и внимание к деталям на высшем уровне.',
+                name: 'Анна Волкова',
+                role: 'CEO, TechStart',
+                avatar: 'https://i.pinimg.com/736x/60/0f/60/600f602108c112bf2d8b7e6aaae3c8fa.jpg'
+            },
+            {
+                text: 'Работа с этой студией — это совершенно другой уровень. Они не просто выполняют задачи, а становятся частью команды и помогают принимать стратегические решения.',
+                name: 'Максим Петров',
+                role: 'Founder, FinanceHub',
+                avatar: 'https://i.pinimg.com/736x/df/ff/b9/dfffb914e1d0b8c84275bc281c4bae6d.jpg'
+            },
+            {
+                text: 'Мы перепробовали несколько студий, но только здесь получили действительно уникальный дизайн и безупречную техническую реализацию. Рекомендую всем!',
+                name: 'Елена Соколова',
+                role: 'Marketing Director, StyleBrand',
+                avatar: 'https://i.pinimg.com/736x/bb/4d/c7/bb4dc7ddfaa7b1968e6b628e54db9d33.jpg'
+            }
+        ];
+
+        let currentTestimonial = 0;
+        const testimonialText = document.getElementById('testimonial-text');
+        const testimonialName = document.getElementById('testimonial-name');
+        const testimonialRole = document.getElementById('testimonial-role');
+        const testimonialAvatar = document.getElementById('testimonial-avatar');
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+
+        function updateTestimonial(index) {
+            currentTestimonial = index;
+            const t = testimonials[index];
+            
+            testimonialText.style.opacity = 0;
+            setTimeout(() => {
+                testimonialText.textContent = `"${t.text}"`;
+                testimonialName.textContent = t.name;
+                testimonialRole.textContent = t.role;
+                testimonialAvatar.src = t.avatar;
+                testimonialText.style.opacity = 1;
+            }, 300);
+
+            testimonialDots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        document.getElementById('testimonial-prev').addEventListener('click', () => {
+            const index = (currentTestimonial - 1 + testimonials.length) % testimonials.length;
+            updateTestimonial(index);
+        });
+
+        document.getElementById('testimonial-next').addEventListener('click', () => {
+            const index = (currentTestimonial + 1) % testimonials.length;
+            updateTestimonial(index);
+        });
+
+        testimonialDots.forEach((dot, i) => {
+            dot.addEventListener('click', () => updateTestimonial(i));
+        });
+
+        // Parallax effect on scroll
+        const parallaxLeft = document.getElementById('parallax-left');
+        const parallaxRight = document.getElementById('parallax-right');
+        const parallaxCenter = document.getElementById('parallax-center');
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallaxSection = document.querySelector('.parallax-showcase');
+            const sectionTop = parallaxSection.offsetTop;
+            const sectionHeight = parallaxSection.offsetHeight;
+            
+            if (scrolled > sectionTop - window.innerHeight && scrolled < sectionTop + sectionHeight) {
+                const progress = (scrolled - sectionTop + window.innerHeight) / (sectionHeight + window.innerHeight);
+                
+                if (parallaxLeft) {
+                    parallaxLeft.style.transform = `translateY(${(progress - 0.5) * 100}px) rotate(${progress * 10}deg)`;
+                }
+                if (parallaxRight) {
+                    parallaxRight.style.transform = `translateY(${(0.5 - progress) * 100}px) rotate(${-progress * 10}deg)`;
+                }
+                if (parallaxCenter) {
+                    const scale = 0.8 + Math.sin(progress * Math.PI) * 0.2;
+                    parallaxCenter.style.transform = `translate(-50%, -50%) scale(${scale})`;
+                }
+            }
+        });
+
+        // 3D tilt effect for tech cards
+        document.querySelectorAll('.tech-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = (y - centerY) / 10;
+                const rotateY = (centerX - x) / 10;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = e.target.querySelector('.form-submit');
+            btn.textContent = 'Отправляется...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                btn.innerHTML = `
+                    ✓ Отправлено!
+                `;
+                btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                
+                setTimeout(() => {
+                    btn.innerHTML = `
+                        Отправить заявку
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7"/>
+                        </svg>
+                    `;
+                    btn.style.background = '';
+                    btn.disabled = false;
+                    e.target.reset();
+                }, 2000);
+            }, 1500);
+        });
+
+        // Add transition to testimonial text
+        testimonialText.style.transition = 'opacity 0.3s ease';
+    </script>
+</body>
+</html>
